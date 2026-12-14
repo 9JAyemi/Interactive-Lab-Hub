@@ -57,6 +57,7 @@ const config = {
 					voice: true, // say the last word of each affirmation to move on
 					voicePython: "/home/pi/Interactive-Lab-Hub/Lab 3/.venv/bin/python",
 					voiceModel: "tiny.en",
+					mic: "Usb Audio Device", // the microphone built into the USB camera
 					gesture: true, // camera: thumbs up = A, thumbs down = B
 					gesturePython: "/home/pi/Interactive-Lab-Hub/Lab 5/.venv/bin/python"
 				}

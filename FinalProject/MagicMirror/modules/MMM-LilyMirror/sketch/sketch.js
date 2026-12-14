@@ -1027,9 +1027,9 @@ window.getLedState = () => {
   };
 };
 
-// How much of the current countdown is done, in whole seconds: with 4 s left
-// of a 4 s phase 1/4 of the strip is lit, with 1 s left all of it. null when
-// no clock is running.
+// How much of the current countdown is done, in whole seconds: the strip
+// starts dark, gains a step every second and is fully lit for the last second
+// (4 s phase: 0, 1/3, 2/3, all). null when no clock is running.
 function ledCountdown() {
   if (!CONFIG.led.countdown.enabled) return null;
   let total, el;
@@ -1042,7 +1042,8 @@ function ledCountdown() {
   } else {
     return null;
   }
-  return +(Math.min(total, Math.floor(Math.max(0, el)) + 1) / total).toFixed(3);
+  if (total <= 1) return 1;
+  return +Math.min(1, Math.floor(Math.max(0, el)) / (total - 1)).toFixed(3);
 }
 
 // is LED i of n lit for this countdown fill?

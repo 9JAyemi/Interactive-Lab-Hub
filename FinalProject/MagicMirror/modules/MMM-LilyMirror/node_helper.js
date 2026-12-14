@@ -71,6 +71,7 @@ module.exports = NodeHelper.create({
 				"--camera", hw.camera]];
 		}
 		return [hw.voicePython, ["-u", path.join(dir, "voice_listener.py"),
+			"--engine", hw.voiceEngine || "streaming",
 			"--model", hw.voiceModel,
 			"--mic", hw.mic]];
 	},
@@ -94,9 +95,11 @@ module.exports = NodeHelper.create({
 		readline.createInterface({ input: proc.stderr }).on("line", (line) => Log.warn(`[MMM-LilyMirror] ${name}: ${line}`));
 
 		proc.on("error", (err) => Log.error(`[MMM-LilyMirror] could not start ${name}: ${err.message}`));
+		const startedAt = Date.now();
 		proc.on("exit", (code) => {
 			Log.warn(`[MMM-LilyMirror] ${name} exited (${code})`);
 			delete this.procs[name];
+			if (Date.now() - startedAt > 60000) this.restarts[name] = 0; // it was working: not a crash loop
 			const n = (this.restarts[name] || 0) + 1;
 			this.restarts[name] = n;
 			if (n <= 5) {

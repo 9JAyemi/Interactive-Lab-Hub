@@ -55,8 +55,12 @@ class Camera:
                 continue
             cap = self.cv2.VideoCapture(dev, self.cv2.CAP_V4L2)
             if cap.isOpened():
-                cap.set(self.cv2.CAP_PROP_FRAME_WIDTH, WIDTH * 2)
-                cap.set(self.cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT * 2)
+                # compressed, small and 15 fps: uncompressed 640x480 video uses so much
+                # USB bandwidth that the camera's built-in microphone stops working
+                cap.set(self.cv2.CAP_PROP_FOURCC, self.cv2.VideoWriter_fourcc(*"MJPG"))
+                cap.set(self.cv2.CAP_PROP_FRAME_WIDTH, WIDTH)
+                cap.set(self.cv2.CAP_PROP_FRAME_HEIGHT, HEIGHT)
+                cap.set(self.cv2.CAP_PROP_FPS, 15)
                 cap.set(self.cv2.CAP_PROP_BUFFERSIZE, 1)
                 if cap.read()[0]:
                     self.cap, self.name = cap, f"USB camera {dev}"

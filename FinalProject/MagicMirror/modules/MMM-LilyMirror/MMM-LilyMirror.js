@@ -35,7 +35,10 @@ Module.register("MMM-LilyMirror", {
 			// offline voice: faster-whisper + Silero VAD (same setup as Lab 3)
 			voice: true,
 			voicePython: "/home/pi/Interactive-Lab-Hub/Lab 3/.venv/bin/python",
-			voiceModel: "tiny.en", // "base.en" is more accurate but slower
+			// "streaming" reacts while you speak (sherpa-onnx Zipformer, ~0.3 s);
+			// "whisper" waits for the end of the sentence (faster-whisper, ~1.4 s)
+			voiceEngine: "streaming",
+			voiceModel: "tiny.en", // whisper engine only: "base.en" is more accurate but slower
 			mic: "USB", // part of the microphone's name (USB PnP Sound Device)
 			// camera gestures: thumbs up = A, thumbs down = B (MediaPipe, same as Lab 5)
 			gesture: true,

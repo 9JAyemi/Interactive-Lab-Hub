@@ -1,6 +1,6 @@
 # Final Project: Interactive Affirmations Mirror
 
-**Alina Patel, Pallavi Srinivas (ps2269), Abiola Bolaji (ab3394), Pallavi Khanna (pk633)**
+**Alina Patel (ap2599), Pallavi Srinivas (ps2269), Abiola Bolaji (ab3394), Pallavi Khanna (pk633)**
 
 ![The finished mirror](imgs/final_mirror.jpg)
 

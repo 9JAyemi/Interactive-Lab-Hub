@@ -1,14 +1,14 @@
-# Final Project: Interactive Affirmations Mirror
+# Smart Mirror 
 
-**Alina Patel (ap2599), Pallavi Srinivas (ps2269), Abiola Bolaji (ab3394), Pallavi Khanna (pk633)**
+**Group Members** - Alina Patel (ap2599), Pallavi Srinivas (ps2269), Abiola Bolaji (ab3394), Pallavi Khanna (pk633)
 
-![The finished mirror](imgs/final_mirror.jpg)
+<p align="center">
+  <img width="750" alt="final_mirror" src="https://github.com/user-attachments/assets/ba27d42e-f6ff-4aa4-b149-567336ecc1cb" />
+</p>
 
-**Videos and photos:** [Google Drive folder](https://drive.google.com/drive/folders/1Dh0bAfG0Ozwig8FJO-cyh2Xe8I9Ckyhf?usp=sharing)
+[Videos and photos](https://drive.google.com/drive/u/1/folders/1SEagicwPIRUX_nD0GHPg3xZEtwYYLoWU)
 
----
-
-## Contents
+## Table of Contents
 
 1. [Overview](#overview)
 2. [Ideation](#ideation)
@@ -19,69 +19,78 @@
    3. [Making the Pi Interactive](#3-making-the-pi-interactive)
    4. [Creating the Mirror Frame](#4-creating-the-mirror-frame)
    5. [Adding the LEDs](#5-adding-the-leds)
-5. [Final Product](#final-product)
+5. [The Final Product](#the-final-product)
 6. [How to Rebuild and Run It](#how-to-rebuild-and-run-it)
 7. [Iteration](#iteration)
 8. [User Testing](#user-testing)
-9. [Video](#video)
-10. [Reflection](#reflection)
+10. [Reflections and Future Directions](#reflections-and-future-directions)
 11. [Group Work Distribution](#group-work-distribution)
-
----
+12. [Personal Reflection](#personal-reflection)
+13. [Other Resources](#other-resources)
 
 ## Overview
 
-We created a smart mirror that encourages users to practice self-care through three modes: **Confident**, **Calm**, and **Stretch**. In Confident mode, the mirror shows affirmations for the user to say out loud, and it moves to the next affirmation only after the user has said the current one. Calm mode guides users through box breathing exercises, and Stretch mode leads them through guided stretches.
+We created a smart mirror that encourages users to practice self-care through three modes: Confident, Calm, and Stretch.
 
-Users choose a mode with hand gestures in front of the mirror's camera. To make the interaction more intuitive, we added LED lights around the mirror's frame for visual feedback. The lights flash or change colour in response to the user's gestures, which shows that the mirror has recognized the input and is moving to the next screen.
+#### 1. Confident Mode
+Confident Mode presents users with affirmations to recite out loud and advances to the next affirmation only after the user repeats the current one.
 
-The screen sits behind a two-way mirror. Everything drawn in black stays reflective, so the user sees their own reflection *inside* the visuals. When they say "I am strong", they are saying it to themselves. All speech recognition and gesture detection runs **offline on the Raspberry Pi**, so no audio or video leaves the device.
+#### 2. Calm Mode
+Calm Mode guides users through box breathing exercises.
 
----
+#### 3. Stretch Mode
+Stretch Mode provides guided stretches and encourages users to take a break and move their bodies.
+
+Users can access these modes by performing different hand gestures in front of the mirror’s camera. To make the interactions more intuitive, we incorporated LED lights around the mirror’s frame to provide visual feedback. These lights flash or change colors in response to the user's gestures, indicating that the mirror has recognized their input and is transitioning to the next screen.
 
 ## Ideation
 
-Before building anything or starting the design process, our first step was to decide which interactive device to build. We had two options: a smart mirror that gives users affirmations, and an interactive coffee table.
+Prior to building anything or starting the design process, our first step was to identify the interactive device that we wanted to build. We came up with two potential option:
 
-**Interactive Coffee Table:** a coffee table with interactive features that encourage people to mix and get to know each other at large parties.
-- *Problem:* cliques form easily at parties. People stay with those they already know instead of widening their circle and meeting new people.
-- *Approach:* games are a reliable way to build connection and help people feel comfortable with each other.
-- *Idea:* a coffee table with games that draw in the people using it.
+**Interactive Coffee Table:** Coffee table with interactive features that promote socialization and community within large groups of people in a party setting
 
-**Interactive Affirmations Mirror:**
-- A smart mirror with two modes: Confident and Calm.
-- Interface: water lilies float near the bottom of a tabletop arch mirror and open (bloom) or close as the user moves through the interaction. An LED outline around the mirror gradually glows brighter, dimmer, or a different colour depending on the mode.
+- **Problem:** Cliques form easily in party settings, with people gravitating towards those they may be familiar with and not expanding their circles and meeting new people
+- **Approach:** Games prove to be fool proof way to foster connection and community between people and promote comfortability
+- **Idea:** Coffee table that has games to bring in groups of people (who are using the table)
+
+**Interactive Affirmations Mirror:** A smart mirror that has two modes: confident and calm.
+
+_Interface:_ water lilies floating by the bottom of the mirror (tabletop arch mirror) that either begin to bloom (open) as the user moves through the interaction, or closes. There would be an LED outline on the outside of the mirror that gradually glows brighter or darker/into a different color depending on the mode.
+
   - **Mode 1: Confident**
-    - The mirror shows one affirmation at a time and asks the user to say it out loud twice. Voice detection could register each repetition, with a touch or button option if voice sensing is unreliable.
-    - As the user completes about 5–7 affirmations, the water lilies gradually open and the mirror's warm pink or golden outline grows brighter.
-    - At the end, the pond reaches its fullest bloom and the mirror gives a short, encouraging message.
+    - The mirror displays one affirmation at a time and invites the user to say it aloud twice. Voice detection could register each repetition, with a touch or button option if voice sensing is unreliable.
+    - As the user completes about 5–7 affirmations, the water lilies gradually open and the mirror’s warm pink or golden outline grows brighter.
+    - At the end, the pond reaches its fullest bloom and the mirror gives a brief, encouraging message.
   - **Mode 2: Calm**
     - The mirror guides the user through a few slow breathing cycles, with a simple cue for when to inhale, hold, and exhale.
-    - The user follows the cues at their own pace. As the session goes on, the outline light gradually softens and dims from blueish-purple to no light, while the pond becomes still and the lilies gently close.
-    - The scene can shift to a quieter, night-time look with subtle stars or fireflies, then end with a gentle prompt to wind down or return to their day.
+    - The user follows the cues at their own pace. As the session continues, the outline light gradually softens and dims from blueish-purple lights to no light, while the pond becomes still and the lilies gently close.
+    - The scene can shift toward a quieter, nighttime look, with subtle stars or fireflies, then end with a gentle prompt to wind down or return to their day.
 
-| Confident concept | Calm concept |
-| :---: | :---: |
-| ![Confident concept sketch](imgs/concept_confident.jpg) | ![Calm concept sketch](imgs/concept_calm.jpg) |
+<p align="center">
+  <img width="600" alt="Screenshot" src="https://github.com/user-attachments/assets/9bda2624-e86f-4ab5-93b9-bdd1cf21b24a" />
+</p>
 
-After researching both concepts, we chose the interactive affirmations mirror. Its scope was better defined and it focused on one theme, while the coffee table had many possible uses. Given our time and resources, the mirror was the more feasible project.
 
----
+After doing some research for both of these devices and concepts, we decided to go with the interactive affirmations mirror because the scope of this concept was more defined and it focused on one theme versus the interactive coffee table as it had multiple use cases. Given the time and resources we had, we decided that the interactive affirmations mirror was more feasible.
 
 ## Plan
 
-To understand how to make the mirror and to finish it by the deadline, we wrote a plan covering our timeline, how we would build the mirror, the materials we needed, and a fall-back plan.
+In order to understand how to create the mirror and ensure that we built the final product by the deadline, we created a plan which states our timeline, how we plan to build the mirror, the materials needed, and a fall-back plan.
 
-**Team and roles**
+**1. Roles for Each Team Member**
 
-- **Pallavi Khanna:** hardware (building the mirror), helping with storyboarding, UI, and animations
-- **Pallavi Srinivas:** storyboarding/UI design, visuals and animations in [p5.js](https://p5js.org/) (generative art pieces as animations on the mirror), hardware
-- **Alina Patel:** experience design, visuals/animations, hardware support
-- **Abiola Bolaji:** hardware and physical engineering
+- Pallavi Khanna - Hardware (building the mirror), helping out with storyboarding and UI and animations
+- Pallavi Srinivas - storyboarding/UI design, visuals/animations using p5.js (generative art pieces as animations on interactive mirror), hardware
+- Alina Patel - experience design, visuals/animations, hardware support
+- Abiola Bolaji - hardware and physical engineering
 
-**Big idea.** A smart mirror with two modes, Confident and Calm (Stretch was added later). Water lilies float near the bottom of the mirror and open or close as the user moves through the interaction, while an LED outline around the mirror glows brighter, dimmer, or a different colour depending on the mode.
+**2. The Big Idea**
 
-**Timeline**
+A smart mirror that has two modes: confident and calm.
+
+Interface: water lilies floating by the bottom of the mirror (tabletop arch mirror) that either begin to bloom (open) as the user moves through the interaction, or closes. There would be an LED outline on the outside of the mirror that gradually glows brighter or darker/into a different color depending on the mode.
+
+**3. The Project Timeline**
 
 | Milestone | Date |
 | :--- | :--- |
@@ -91,7 +100,7 @@ To understand how to make the mirror and to finish it by the deadline, we wrote 
 | Final presentation | December 7 |
 | Documentation | December 14 |
 
-**Parts**
+**4. Hardware & Materials**
 
 *Mirror and display*
 - 18 × 24-inch two-way mirror acrylic
@@ -110,49 +119,57 @@ To understand how to make the mirror and to finish it by the deadline, we wrote 
 *Frame*
 - Plywood, screws, and a metal bracket to hold the monitor
 
-**Fall-back plan.** An interactive coffee table with a simpler musical interaction (streaming, music-reactive LEDs, or a music visualizer). Within the mirror itself, every input also has a backup: if the camera fails, the GPIO buttons still work. If voice fails, button A or a thumbs up moves to the next affirmation. If the LED strip fails, the sketch can draw the LED outline on screen (press `L`).
+**5. Fallback Plan**
+
+Interactive coffee table with a concrete musical interaction (streaming/music reactive LEDs/music visualizer)
+
+## Design Process 
+
+#### 1. Storyboarding
+
+We created interaction storyboards to map out the user experience for each of the mirror's three modes. These helped us visualize how users would select a mode through hand gestures, interact with the on-screen instructions, and receive feedback through the animations and LED lights.
+
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-14 at 3 57 31 PM" src="https://github.com/user-attachments/assets/1f2b85cd-5e20-44ae-94c3-3340483d9d4e" />
+</p>
+
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-14 at 4 01 49 PM" src="https://github.com/user-attachments/assets/218c0b41-5804-4322-9a30-684a1b9dd8ba" />
+</p>
+
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-14 at 4 02 05 PM" src="https://github.com/user-attachments/assets/190daf14-f5e2-4cc4-96e5-facf0c5a2f25" />
+</p>
+
+#### 2. Creating the Visuals
+
+We agreed upon the visuals after discussing and hashing out the storyboard and knew that we were going for calming visuals that supported the feeling of guided meditation and self-help. Instead of creating key-frame animations for every possible state, we recognized that utilizing generative art would be the best way to develop interactive animation visuals that responded to a variety of different types of input.
+
+As a team, we decided to utilize p5.js, a web-based generative art platform that enables us to make designs that are responsive to various different types of input. We leveraged Claude Code to help generate code to make our visualizations. The initial component we designed were the lotus visuals, as we wanted them to open and close when prompted. The lighting and colors used to depict the lotuses during different times of day and modes smoothly changed as the user went between modes. While the lotus visualization was perfected, the visualizations didn’t yet include the different modes that we aimed to include, notably Confident, Calm, Stretch.
+
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-14 at 4 09 40 PM" src="https://github.com/user-attachments/assets/228ecdcd-e508-4bbc-bfaf-cd0751e0ff44" />
+</p>
+
+We added modes for Confident and Calm to induce the user to repeat positive affirmations and practice mindful breathing. In the Confident mode, the mic on the device picks up on the audio the user is saying and checks if it matches the affirmation on the screen, only then does the next affirmation appear.
+
+Upon testing on the Pi and playing the visualizer on the monitor, we realized that we needed to rotate the visualization by 90 degrees to fill the entire screen; we tried altering the setting, but we found this method to be the easiest and most intuitive. We also tested by putting the mirror in front of it to get a feel for what the overall device looked and felt like from a user's perspective.
+
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-14 at 4 13 04 PM" src="https://github.com/user-attachments/assets/274bbbd0-dee9-4ec4-8937-09dcf9944063" />
+</p>
+
+We noticed that although the visualizations looked nice on a normal computer screen and the monitor, it was far too dull to easily be seen through the two-way mirror. To improve this, we enhanced the colors in the visualization to make them even brighter and vibrant, as this will inevitably become duller once we construct the frame and add our two way mirror again.
+
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-14 at 4 30 46 PM" src="https://github.com/user-attachments/assets/fb820938-2cf9-46e7-9607-e6fe2e93373c" />
+</p>
 
 **Visualizer:** <https://editor.p5js.org/pallvisrinivas/sketches/MJa5ypkMr>
 
----
+#### 3. Making the Pi interactive
 
-## Design Process
-
-### 1. Storyboarding
-
-We drew interaction storyboards to map out the user experience for each of the mirror's three modes. They helped us picture how users would choose a mode with hand gestures, follow the on-screen instructions, and get feedback from the animations and LED lights.
-
-**Confident:** the user makes a fist to choose Confident, and the mirror shows an affirmation. The user says it out loud, voice recognition detects it, and the LEDs blink. The lilies and the LED colour change to show progress.
-
-![Confident storyboard](imgs/storyboard_confident.jpg)
-
-**Calm and Stretch:** in Calm, the LEDs light up around the frame in segments along with the breathing timer while the user follows the inhale, hold, and exhale prompts. In Stretch, the user shows an open palm and the mirror introduces each stretch with a short countdown to get ready. During the hold, the LEDs light up in sequence with the timer. A final message is shown at the end of every mode.
-
-| Calm | Stretch |
-| :---: | :---: |
-| ![Calm storyboard](imgs/storyboard_calm.jpg) | ![Stretch storyboard](imgs/storyboard_stretch.jpg) |
-
-### 2. Creating the Visuals
-
-We agreed on the visuals after talking through the storyboards. We wanted calming visuals that support the feeling of guided meditation and self-care. Instead of making key-frame animations for every possible state, we decided generative art was the best way to make interactive visuals that respond to many kinds of input.
-
-As a team, we chose [p5.js](https://p5js.org/), a web-based generative art library that lets us make designs that respond to different kinds of input. We used Claude Code to help write the code for the visuals. The first component we designed was the lotus flowers, because we wanted them to open and close on cue. The lighting and colours of the lotuses change smoothly between times of day and between modes. Once the lotuses were finished, the visualizer still didn't have the modes we wanted: Confident, Calm, and Stretch.
-
-![Lotus visuals: night and day looks](imgs/lotus_visuals.jpg)
-
-We added Confident and Calm modes to prompt the user to repeat positive affirmations and practise mindful breathing. In Confident mode, the device's microphone picks up what the user says and checks whether it matches the affirmation on screen. Only then does the next affirmation appear.
-
-When we first played the visualizer on the Pi's monitor, we found it had to be rotated 90 degrees to fill the whole screen, because the monitor is stood on its side. At first we rotated the drawing inside the sketch (`CONFIG.rotation`, or the `R` key). In the final MagicMirror setup, the Pi's display settings rotate the screen instead, so `CONFIG.rotation` is `0`. We also tested with the two-way mirror in front of the screen to get a feel for what the device would look and feel like to a user.
-
-![First test with the two-way mirror](imgs/first_mirror_test.jpg)
-
-The visuals looked good on a normal computer screen and on the monitor, but they were far too dull to see easily through the two-way mirror. To fix this, we made the colours in the visualizer brighter and more vibrant, since they would get duller again once the frame and the two-way mirror were in place. Later we also set the monitor's own brightness to its maximum from the Pi (see `screen_brightness.py` below).
-
-![Brighter visuals](imgs/brighter_visuals.jpg)
-
-### 3. Making the Pi Interactive
-
-A p5 sketch in a browser can't read a camera gesture, use GPIO buttons, drive an LED strip, or recognize speech offline. The browser's speech API needs Google's cloud service and doesn't work inside the Pi's kiosk browser. To connect the sketch to the hardware, we run it inside [MagicMirror² v2.38](https://github.com/MagicMirrorOrg/MagicMirror) with a custom module, [`MMM-LilyMirror`](MagicMirror/modules/MMM-LilyMirror/), that links it to the Pi's sensors and lights.
+A p5 sketch in a browser can't read a camera gesture, use GPIO buttons, drive an LED strip, or recognize speech offline. The browser's speech API needs Google's cloud service and doesn't work inside the Pi's kiosk browser. To connect the sketch to the hardware, we run it inside [MagicMirror² v2.38](https://github.com/MagicMirrorOrg/MagicMirror) with a custom module, [`MMM-LilyMirror`](https://github.com/9JAyemi/Interactive-Lab-Hub/tree/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror), that links it to the Pi's sensors and lights.
 
 #### The interaction flow
 
@@ -223,22 +240,22 @@ A 👎 thumbs down leaves any mode and returns to the menu.
 
 #### Code
 
-All of the code is in [`MagicMirror/`](MagicMirror/).
+All of the code is in [`MagicMirror/`](https://github.com/9JAyemi/Interactive-Lab-Hub/tree/Fall2026/FinalProject/MagicMirror).
 
 | File | What it does |
 | :--- | :--- |
-| [`config/config.js`](MagicMirror/config/config.js) | Loads MMM-LilyMirror full screen and sets the pins, LED count, brightness, microphone, and Python environments |
-| [`MMM-LilyMirror.js`](MagicMirror/modules/MMM-LilyMirror/MMM-LilyMirror.js) | Shows the sketch in a full-screen iframe, sends buttons, gestures, and transcripts to it, and reads `getLedState()` every 50 ms |
-| [`node_helper.js`](MagicMirror/modules/MMM-LilyMirror/node_helper.js) | Starts the Python helpers, passes JSON lines back and forth, restarts a helper if it crashes (up to 5 times), and sets the monitor brightness at start-up |
-| [`sketch/sketch.js`](MagicMirror/modules/MMM-LilyMirror/sketch/sketch.js) | The p5.js visualizer: water, lilies, text, the Idle → Menu → Confident/Calm/Stretch flow, LED colours, and music. Every setting is in `CONFIG` at the top |
-| [`sketch/mirror-bridge.js`](MagicMirror/modules/MMM-LilyMirror/sketch/mirror-bridge.js) | Stands in for the browser's `SpeechRecognition` (which needs Google's cloud and doesn't work in Electron) and passes on transcripts from the Pi's offline recognizer, so `sketch.js` runs unchanged |
-| [`hardware/gesture_listener.py`](MagicMirror/modules/MMM-LilyMirror/hardware/gesture_listener.py) | Turns MediaPipe hand landmarks into thumbs up / down / open palm / fist. A gesture has to be held for 0.5 s, followed by a 1.5 s cooldown |
-| [`hardware/voice_listener.py`](MagicMirror/modules/MMM-LilyMirror/hardware/voice_listener.py) | Offline speech. Default: a sherpa-onnx streaming Zipformer that reacts about 0.3 s after the last word. Alternative: Silero VAD + faster-whisper `tiny.en` (about 1.4 s) |
-| [`hardware/mirror_hw.py`](MagicMirror/modules/MMM-LilyMirror/hardware/mirror_hw.py) | GPIO buttons (gpiozero) and the LED strip (Pi 5 NeoPixel driver, or `pi5neo` over SPI) |
-| [`hardware/screen_brightness.py`](MagicMirror/modules/MMM-LilyMirror/hardware/screen_brightness.py) | Turns the monitor's own brightness up to the maximum over HDMI (DDC/CI), so the picture shows through the acrylic |
-| [`hardware/led_test.py`](MagicMirror/modules/MMM-LilyMirror/hardware/led_test.py), [`led_count.py`](MagicMirror/modules/MMM-LilyMirror/hardware/led_count.py) | Test the LED strip and count its LEDs |
-| [`hardware/get_models.sh`](MagicMirror/modules/MMM-LilyMirror/hardware/get_models.sh) | Downloads the streaming speech model (not stored in git) |
-| [`update-sketch.sh`](MagicMirror/modules/MMM-LilyMirror/update-sketch.sh) | Pulls the latest `sketch.js` from the team's p5 web editor sketch |
+| [`config/config.js`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/config/config.js) | Loads MMM-LilyMirror full screen and sets the pins, LED count, brightness, microphone, and Python environments |
+| [`MMM-LilyMirror.js`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/MMM-LilyMirror.js) | Shows the sketch in a full-screen iframe, sends buttons, gestures, and transcripts to it, and reads `getLedState()` every 50 ms |
+| [`node_helper.js`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/node_helper.js) | Starts the Python helpers, passes JSON lines back and forth, restarts a helper if it crashes (up to 5 times), and sets the monitor brightness at start-up |
+| [`sketch/sketch.js`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/sketch/sketch.js) | The p5.js visualizer: water, lilies, text, the Idle → Menu → Confident/Calm/Stretch flow, LED colours, and music. Every setting is in `CONFIG` at the top |
+| [`sketch/mirror-bridge.js`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/sketch/mirror-bridge.js) | Stands in for the browser's `SpeechRecognition` (which needs Google's cloud and doesn't work in Electron) and passes on transcripts from the Pi's offline recognizer, so `sketch.js` runs unchanged |
+| [`hardware/gesture_listener.py`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/gesture_listener.py) | Turns MediaPipe hand landmarks into thumbs up / down / open palm / fist. A gesture has to be held for 0.5 s, followed by a 1.5 s cooldown |
+| [`hardware/voice_listener.py`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/voice_listener.py) | Offline speech. Default: a sherpa-onnx streaming Zipformer that reacts about 0.3 s after the last word. Alternative: Silero VAD + faster-whisper `tiny.en` (about 1.4 s) |
+| [`hardware/mirror_hw.py`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/mirror_hw.py)| GPIO buttons (gpiozero) and the LED strip (Pi 5 NeoPixel driver, or `pi5neo` over SPI) |
+| [`hardware/screen_brightness.py`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/screen_brightness.py) | Turns the monitor's own brightness up to the maximum over HDMI (DDC/CI), so the picture shows through the acrylic |
+| [`hardware/led_test.py`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/led_test.py), [`led_count.py`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/led_count.py)| Test the LED strip and count its LEDs |
+| [`hardware/get_models.sh`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/hardware/get_models.sh) | Downloads the streaming speech model (not stored in git) |
+| [`update-sketch.sh`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/modules/MMM-LilyMirror/update-sketch.sh) | Pulls the latest `sketch.js` from the team's p5 web editor sketch |
 
 **Gesture detection.** MediaPipe returns 21 landmarks for each hand.
 - *Thumbs up/down:* the four fingers must be curled (each fingertip closer to the wrist than its middle joint), and the thumb must be stretched out and point mostly straight up or down, past every other landmark.
@@ -285,57 +302,69 @@ if vertical > 0.7 and lm[tip][1] > max(others) + margin:
 
 LED brightness is capped at `0.175` in `config.js`. A full 300-LED strip at full white would draw far more than the 5 A supply can give. About 0.35 is the safe maximum for that supply, and we use half of it.
 
-### 4. Creating the Mirror Frame
+#### 4. Creating the Mirror Frame
 
-We couldn't find a frame without a glass pane that would hold both the monitor and the mirror properly, so we decided to build our own. Our first step was to work out which pieces we needed. To do that, we drew a blueprint of how we wanted the frame to look, along with the dimensions of each piece.
+As we were unable to find a frame without a glass pane that would hold the monitor as well as the mirror adequately, we decided to build the frame of the mirror. Our first step was to identify the different pieces we needed. To do that, we made a blueprint of how we wanted the frame to look like along with the dimensions of different pieces we needed.
 
-![Frame blueprint](imgs/frame_blueprint.jpg)
+<p align="center">
+  <img width="600" alt="Screenshot" src="https://github.com/user-attachments/assets/8cbe1e16-1a06-487f-a385-5a848f75cbd4" />
+</p>
 
-The blueprint shows how we wanted the mirror to be built. Our goal was for it to look like a vanity mirror and to hide the monitor. We used plywood for the frame and screws to hold the parts together.
+This image demonstrated how we wanted the mirror to be built. Our goal was to make the mirror resemble a vanity mirror and also be able to hide the monitor. In order to build the frame, we decided to use plywood and screws to hold different parts of the frame together.
 
-![Frame measurements](imgs/frame_measurements.jpg)
+<p align="center">
+  <img width="600" alt="Screenshot" src="https://github.com/user-attachments/assets/bd570db9-899d-4744-9195-4fd04c1be6de" />
+</p>
 
-To design the frame, we measured the monitor and the mirror, which told us which pieces of wood we needed (shown above). These included pieces for the edges of the mirror, pieces to hide the monitor, and pieces to hold the monitor in place.
+To create the frame, we measured the monitor and the mirror which helped us determine the different pieces of wood we needed as shown above in the picture. This included pieces to create the edges of the mirror, hide the monitor, and hold the monitor in place.
 
-- **Mirror edges:** four thin trapezoids, so the corners would fit without overlapping
-  - 20 × 2 in (height)
-  - 26 × 2 in (width)
-- **Box that hides the monitor:** four rectangles
-  - 19 × 2.5 in (height)
-  - 24 × 2.5 in (width)
-- **Monitor supports:** three pieces, 19 × 1 in
+For the edges of the mirror, we cut the plywood into four skinny trapezoids so they would fit and not overlap when we assembled the frame. The dimensions were:
 
-Once all the pieces were cut, we started assembling the frame.
+- 20 x 2 inches for the height
+- 26 x 2 inches for the width
 
-| | |
-| :---: | :---: |
-| ![Assembling the frame](imgs/frame_assembly.jpg) | ![The frame box](imgs/frame_box.jpg) |
+To build the part that would hide the monitor, we cut the wood into four rectangles that had dimensions of:
 
-The three pieces we cut to hold the monitor turned out to be too long. We found a metal bracket that let us attach the monitor to one of the supports, which we then fixed to the frame.
+- 19 x 2.5 inches for the height
+- 24 x 2.5 inches for the width
 
-| | |
-| :---: | :---: |
-| ![Monitor in the frame](imgs/frame_monitor_1.jpg) | ![Monitor held by the support](imgs/frame_monitor_2.jpg) |
+Lastly, we cut three pieces of plywood to help hold the monitor in place behind the mirror. Their dimensions were 19 x 1 inches.
 
-Here is the mirror with the frame finished:
+Once we cut all these pieces of wood we started to put the frame together.
 
-![Finished frame](imgs/frame_done.jpg)
+<p align="center">
+  <img width="400" alt="IMG_1127" src="https://github.com/user-attachments/assets/fec7644f-071d-494d-a21a-33a55788213f" />
+</p>
 
-### 5. Adding the LEDs
+<p align="center">
+  <img width="400" alt="IMG_8160" src="https://github.com/user-attachments/assets/0a963a9d-0e49-4796-a577-21cb482e7f9c" />
+</p>
 
-As a final touch, we added the LED strip around the frame. As described above, the LEDs tell the user that the system has received their input. They also give other cues, such as a progress bar for the stretch and breathing countdowns.
+Since the three pieces we cut to hold the monitor ended up being too long, we found a metal piece which allowed us to attach the monitor to one of the three pieces which we attached to the frame.
 
----
+<p align="center">
+  <img width="600" alt="Screenshot 2026-12-13 at 8 38 18 PM" src="https://github.com/user-attachments/assets/d781d251-befc-4143-b861-2919b0c8f699" />
+</p>
 
-## Final Product
+Once we built the frame, this is what the mirror looked like.
 
-After putting everything together, including the Pi and the visualizer, this is what the final product looked like:
+<p align="center">
+  <img width="400" alt="IMG_4069" src="https://github.com/user-attachments/assets/484b5d5e-8eb3-4e24-940f-46d13ffefbc4" />
+</p>
 
-| | |
-| :---: | :---: |
-| ![Final mirror with LEDs](imgs/final_leds.jpg) | ![Final mirror in Confident mode](imgs/final_mirror.jpg) |
+As a final touch, we also added LEDs. As stated above, the LEDs helped communicate to the user that the system received the user’s input. It also provided additional cues such as a progress bar for the stretching and guided breathing countdown.
 
----
+<p align="center">
+  <img width="400" alt="IMG_4090" src="https://github.com/user-attachments/assets/39f64b71-92d2-4fb3-b8cf-dbe55e0e0d3e" />
+</p>
+
+## The Final Product
+
+After putting everything together including the pi and visualizer, this was what the final product looked like.
+
+<p align="center">
+  <img width="400" alt="IMG_4093" src="https://github.com/user-attachments/assets/2a3d10ae-2439-4e2e-a02d-d48d46b64ef2" />
+</p>
 
 ## How to Rebuild and Run It
 
@@ -363,7 +392,7 @@ python3 -m venv .venv
 # gestures: Lab 5 venv (mediapipe, opencv), nothing extra needed
 ```
 
-The paths to these environments are set in [`config/config.js`](MagicMirror/config/config.js) (`python`, `voicePython`, `gesturePython`).
+The paths to these environments are set in [`config/config.js`](https://github.com/9JAyemi/Interactive-Lab-Hub/blob/Fall2026/FinalProject/MagicMirror/config/config.js) (`python`, `voicePython`, `gesturePython`).
 
 **3. Test each part on its own** (stop the mirror first):
 
@@ -403,53 +432,67 @@ cd ~/Interactive-Lab-Hub/FinalProject/MagicMirror/modules/MMM-LilyMirror
 | v3: on the Pi | MagicMirror module, GPIO buttons, LED strip following `getLedState()`, offline voice with faster-whisper | The browser speech API doesn't work inside MagicMirror's Electron, and the mirror should work without internet |
 | v4: gestures | Camera thumbs up / down replaced the buttons as the main input, matching the storyboards | Reaching for buttons on the side of a mirror felt awkward, and a touch-free mirror fits a bathroom or vanity |
 | v5: faster voice | Streaming Zipformer instead of whisper | Waiting about 1.4 s after each affirmation broke the rhythm. Streaming reacts about 0.3 s after the last word |
-| v6: Stretch and polish | Stretch mode, open palm / fist gestures, music, countdown fill on the LEDs, full 5 m LED strip, monitor brightness set over HDMI, the custom plywood frame | \*\*\***fill in: feedback from testing / check-off that led to these**\*\*\* |
+| v6: Stretch and polish | Stretch mode, open palm / fist gestures, music, countdown fill on the LEDs, full 5 m LED strip, monitor brightness set over HDMI, the custom plywood frame | The main feedback that we received from our functional checkoff was to incorporate more gestures rather than just a thumbs up or thumbs down  |
 
 ---
 
-## User Testing
+## User Testing 
 
-\*\*\***Test with people outside the team. For each test, document:**\*\*\*
+After we assembled the pieces together, we tested our product with a couple of users. The links below are videos of different users testing the product.
 
-- **Who** (no full names needed) and **where** (e.g. the final presentation on Dec 7)
-- **What we asked them to do**, and what we told them beforehand
-- **Photos / video** of them using it
-- **What did they expect before trying?**
-- **What surprised them? Where did they get stuck?** (e.g. which gestures were hard to make, which words were misheard)
-- **What would they change?**
-- **What we changed because of it**
+[User #1](https://drive.google.com/file/d/12p6MaCDoSMPUrOXalfSlAalGPS0umxdn/view?usp=sharing)
 
-| Tester | Mode(s) tried | Observations | Quotes |
-| :--- | :--- | :--- | :--- |
-| | | | |
-| | | | |
+[User #2](https://drive.google.com/file/d/1AYczA7OdLwkQrV-idi44fJ9jzlgZ5I7E/view?usp=sharing)
 
----
+[User #3](https://drive.google.com/drive/u/1/folders/1SEagicwPIRUX_nD0GHPg3xZEtwYYLoWU)
 
-## Video
+In order to test our final device we presented it to the class on December 7th and had a few classmates try it as shown in the videos above. Additionally, we had the opportunity to present this final prototype in the MakerLAB showcase where potential students, students from other classes, and professors were able to test it. 
 
-**Videos and photos (Google Drive):** <https://drive.google.com/drive/folders/1Dh0bAfG0Ozwig8FJO-cyh2Xe8I9Ckyhf?usp=sharing>
+**What we asked them to do, and what we told them beforehand**
 
----
+Prior to users trying the smart mirror, we explained to them briefly that this was a smart mirror that allowed users to relax and gain confidence through affirmations, guided breathing, and stretches. Additionally, in order to see how well our product works, we asked them to try a mode of their choosing - some tried all of them giving us a better idea of what to improve. Initially, we let them try it to see if they could understand how to activate each mode. However, if they got stuck and did not understand how interact with the mirror we guided them through the interaction.
 
-## Reflection
+**What did they expect before trying?**
 
-\*\*\***Fill in as a team:**\*\*\*
+We received mixed reactions about user's initial reactions prior to trying the mirror. Some did not understand what it was or how to start interacting with it, while others were able to understand quickly that this was a smart mirror. When trying to activate it, some assumed that it was a touch screen. Additionally, many individuals expressed that this reminded them of a fitness mirror.
 
-- **What worked well?**
-- **What was harder than expected?** (Possible starting points: getting speech recognition to run offline inside Electron; telling a thumbs up from a fist reliably; making the picture bright enough through the acrylic; monitor supports that were too long; powering 300 LEDs.)
-- **What we learned / wish we knew at the start**
-- **What we would do next**
+**What surprised them? Where did they get stuck? (e.g. which gestures were hard to make, which words were misheard)**
 
----
+The interactions of users making gestures as well as reciting the affirmations were both an element of surprise as well as instances where they would get stuck on. For instances, when users played around with reciting the affirmations, they were surprised to see that the mirror understood what they were saying to move on to the next affirmation. However, an instance users commonly got stuck on were the gestures. Especially the gestures to go back to the main menu that displayed the three modes. When running our product with users, we discovered that the stretching exercises can become lengthy, so we added an extra gesture so users can go back to the main menu if they did not want to continue. However, the camera did not do well in detecting these instances and often would stay in the stretching mode. A common cause for these issues were that the display was hard to see so individuals struggled to read and understand the gestures they had to do. 
+
+**What would they change?**
+
+In order to fix these issues, many users suggested to have the camera embedded at different parts of the mirror frame so that individuals with different heights can successfully interact with the product. This also may allow the system to detect and respond to the gestures better. As we were able to find a dim light room when we were presenting the product to our class, but were not able to find a darker area in the MakerLAB, some users had a harder time interacting with the product and suggested to maybe improve the brightness.
+
+**What we changed because of it?**
+
+As our presentation day and the MakerLAB, were on the last day and day after the course ended we were not able to make substantial changes. However, when were initially testing our mirror for the functional check-off we did notice that the display was difficult to see. For this reason, we tried to make edits in the p5.js visualizer and planned to present our product in a darker corner for the final presentation. However, this is problem that still persists and plan to improve upon if we have a chance to build a full-scale Smart Affirmations Mirror in the future.
+
+## Reflections & Future Directions 
+
+Although we have a couple of technical and UI errors to fix, many users did express that this was something that they would use and it would be nice to see the full product built as this could help them when their stress, start their mornings, and stretch when they're sitting on the computer all day. Somethings that worked well was the confident mode as well as the calm mode as most users were able to understand what was happening and also complete both modes. One thing that I believe helped with this was the feedback that the LEDs gave to the users. As soon as the device heard the user recite the affirmation, it flashed. Users asked minimal questions during this period.
+
+One area that was harder than we thought was creating the physical build of the mirror and the frame. This is because initially we thought that it would not be difficult in making a frame as we could use a photo frame or jersey frame for inspiration. However, since this had a different use case, this required more customizations. As a result, we nearly spent one whole day just to build the frame.
+
+Something we learned and wish we knew at the start was how expensive and complex building physical products can be. Initially, when creating the concept, we brainstormed many ideas on how the user can interact with the product. One of which was having the mirror being a touch screen, as we thought it would be an intuitive option as most individuals have a smartphone already. However, the monitor and material to make the mirror a touchscreen, was more than $100 itself. Additionally, the technical component was also complex since we had to brainstorm interactions for almost every aspect of the mirror. This also involved combining different concepts we learned throughout the semester and see how they fit together without making the other interaction inoperable. This technical component along with the physical build of the mirror really showed us how complex building physical digital products can get.
+
+If we had the chance to build the full product, somethings we would incorporate, in addition to fixing the issues, is maybe having an avatar or an illustration that demonstrates each stretch as some testers took a minute to understand each one. As the stretches are the same each round, I would also add a bank of stretches so the user does not get tired doing the same ones again and again. Lastly, I would improve the physical build of the mirror, so it hides the extra wires, monitor, and pi in a much cleaner manner.
 
 ## Group Work Distribution
 
 | Team member | Planned role | Contributions |
 | :--- | :--- | :--- |
-| Pallavi Khanna | Hardware (building the mirror), storyboarding, UI and animations | \*\*\***fill in**\*\*\* |
-| Pallavi Srinivas | Storyboarding/UI design, p5.js visuals and animations, hardware | \*\*\***fill in**\*\*\* |
-| Alina Patel | Experience design, visuals/animations, hardware support | \*\*\***fill in**\*\*\* |
-| Abiola Bolaji | Hardware and physical engineering | \*\*\***fill in**\*\*\* |
+| Pallavi Khanna | Hardware (building the mirror), storyboarding, UI and animations | Researched and gathered the materials needed for the physical build, worked with the MakerLAB manager to build the frame and put the mirror together |
+| Pallavi Srinivas | Storyboarding/UI design, p5.js visuals and animations, hardware | Created the user interface for the mirror through p5.js, provided support for the physical build |
+| Alina Patel | Experience design, visuals/animations, hardware support | Created the concept of the mirror and what each mode should do, provided support for the physical build |
+| Abiola Bolaji | Hardware and physical engineering | Programmed the Pi and implemented the interactions so users can actually test out the product |
 
-\*\*\***Also submit the group work distribution questionnaire.**\*\*\*
+## Personal Reflection
+
+For me this project reminded me of how powerful a raspberry pi can be for personal electronics and how many applications it can be used for. I enjoyed this project a lot for the fact that I got to use my background in ECE for the circuitary as well as programming skills for the pi interface. One thing I wish I worked more indepthly on was the human interaction however. It would have been nice to incorporate some features such as being able to pause the timer for certain timed interactions or use the camera for more motion senesing applications but a lot of this feedback came from our demos. Overall though, the process, planning, and execution worked well and I enjoyed this project a lot.
+
+#### Other Resources 
+
+[Instructions on How to Create the Mirror](https://www.instructables.com/How-to-Build-a-Raspberry-Pi-Smart-Mirror/) 
+
+Claude to create the code for the p5.js visualizer
